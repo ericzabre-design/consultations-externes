@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'utilisation · Consultations externes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--soft:light-dark(#f2f6f4,#17201d);--line:light-dark(#d6e0dc,#2a3632);--ink:light-dark(#122520,#e6efec);--mute:light-dark(#566a64,#9db3ac);--g:light-dark(#0e5a47,#3fbf95);--gd:#0b4738}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+header{background:var(--gd);color:#fff;padding:32px max(5vw,16px) 26px}
+header h1{font-size:clamp(30px,4.5vw,44px);margin:0 0 8px}
+header p{margin:0;max-width:62ch;opacity:.9}
+header a{color:#fff;font-weight:600}
+nav{position:sticky;top:0;background:var(--g);display:flex;gap:4px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);z-index:2}
+nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:10px max(5vw,16px) 60px}
+h2{font-size:28px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:26px 0 8px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.flow div{background:var(--soft);border-top:5px solid var(--g);border-radius:8px;padding:10px;font-size:14px}
+.flow b{display:block;font-size:15px}
+@media(max-width:640px){.flow{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+code,kbd{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px}
+.note{border-left:4px solid var(--g);background:var(--soft);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{border-color:#e0861b}
+ol li,ul li{margin-bottom:6px}
+.sc{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+.sc h3{margin-top:4px}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px;margin-top:8px}
+@media print{nav,.btn{display:none}h2{break-before:page}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Guide d'utilisation</h1>
+  <p>Prototype de gestion des consultations externes : accueil, box de constantes, spécialistes, surveillance et tableau de bord. Ce guide explique comment tester l'application et comment nous faire part de vos remarques.</p>
+  <a class="btn" href="index.html" style="background:#fff;color:#0b4738">Ouvrir l'application</a>
+</header>
+<nav>
+  <a href="#essentiel">L'essentiel</a><a href="#comptes">Comptes</a><a href="#circuit">Circuit</a><a href="#profils">Par profil</a><a href="#scenarios">Scénarios de test</a><a href="#avis">Donner son avis</a><a href="#faq">Questions</a><a href="#installation">Mise en ligne</a><a href="#firebase">Base partagée</a>
+</nav>
+<main>
+
+<h2 id="essentiel">L'essentiel avant de commencer</h2>
+<ul>
+  <li><b>C'est une version de test.</b> Les patients, les médecins et les agents sont fictifs. <b>N'y saisissez jamais un vrai patient.</b></li>
+  <li><b>Regardez la bande orange en haut de l'écran</b> : elle indique dans quel mode vous êtes.
+    <ul><li><b>« Base partagée »</b> : tous les testeurs travaillent sur les mêmes données, en direct. L'accueil enregistre un patient sur son poste, le box le voit apparaître sur le sien. <b>Vos saisies sont visibles par tous les testeurs.</b></li>
+    <li><b>« Enregistrées uniquement dans votre navigateur »</b> : vos saisies restent sur votre appareil. Pour simuler plusieurs postes, ouvrez plusieurs onglets du même navigateur avec un compte différent dans chacun.</li></ul></li>
+  <li>Utilisez un navigateur récent : Chrome, Edge, Firefox ou Safari. Évitez la navigation privée, qui efface les données à la fermeture.</li>
+  <li>Le bouton vert <b>Donner mon avis</b>, en bas à droite de chaque écran, sert à signaler un problème ou proposer une amélioration.</li>
+</ul>
+
+<h2 id="comptes">Les comptes de test</h2>
+<p>Le mot de passe initial de tous les comptes est <code>Chuy2026!</code> (avec le point d'exclamation). À la première connexion, l'application vous demande d'en choisir un nouveau, d'au moins 8 caractères. Notez-le.</p>
+<div class="scroll"><table>
+<thead><tr><th>Nom d'utilisateur</th><th>Profil</th><th>Ce qu'il voit</th></tr></thead>
+<tbody>
+<tr><td><code>accueil1</code>, <code>accueil2</code></td><td>Agent d'accueil</td><td>Enregistrement des patients, saisie des NIP</td></tr>
+<tr><td><code>box1</code> à <code>box4</code></td><td>Infirmier(ère) de box</td><td>Seulement les patients orientés vers son box</td></tr>
+<tr><td><code>dr.chirgen</code>, <code>dr.trauma</code>, <code>dr.neuro</code>, <code>dr.uro</code>, <code>dr.gyneco</code>, <code>dr.pediatre</code>, <code>dr.chirped</code>, <code>dr.dermato</code>, <code>dr.ophtalmo</code>, <code>dr.orl</code>, <code>dr.dentiste</code></td><td>Spécialiste</td><td>Seulement les patients de sa ou ses spécialités</td></tr>
+<tr><td><code>sus</code></td><td>Surveillante d'unité de soins</td><td>Vue d'ensemble de toutes les étapes, tableau de bord</td></tr>
+<tr><td><code>sim</code></td><td>Sous-direction de l'information médicale</td><td>Tableau de bord, paramètres</td></tr>
+<tr><td><code>admin</code></td><td>Administrateur</td><td>Tout, y compris la gestion des utilisateurs</td></tr>
+</tbody></table></div>
+<p>Affectation des box dans les données de test : <b>Box 1</b> chirurgie générale, chirurgie digestive, urologie · <b>Box 2</b> traumatologie, neurochirurgie, dermatologie · <b>Box 3</b> gynécologie-obstétrique · <b>Box 4</b> pédiatrie, chirurgie pédiatrique, ORL. L'ophtalmologie et l'odonto-stomatologie n'ont pas de box : le patient va directement chez le spécialiste.</p>
+<div class="note">Mot de passe oublié ? En base partagée, demandez à l'administrateur de le réinitialiser (écran Utilisateurs). En mode navigateur, cliquez sur <b>Réinitialiser la démonstration</b> sur la page de connexion : vos saisies sont effacées et les mots de passe reviennent à <code>Chuy2026!</code>.</div>
+<div class="note warn">En base partagée, chaque compte est commun à tous les testeurs. Le premier qui se connecte avec <code>box1</code> choisit son mot de passe. Le responsable du projet attribue donc un compte à chaque testeur, ou en crée de nouveaux dans l'écran Utilisateurs.</div>
+
+<h2 id="circuit">Le circuit du patient</h2>
+<div class="flow">
+  <div><b>1. Accueil</b>Enregistrement du patient et de la spécialité</div>
+  <div><b>2. Paiement</b>Le patient paie à la caisse ; l'accueil saisit le NIP du reçu</div>
+  <div><b>3. Box</b>Prise des constantes</div>
+  <div><b>4. Spécialiste</b>Consultation, diagnostic, actes, décision</div>
+  <div><b>5. Actes</b>Si des actes sont prescrits, l'accueil saisit le NIP du reçu des actes</div>
+</div>
+<ul>
+  <li><b>Contrôle gratuit.</b> Si le patient a déjà été vu dans la <b>même spécialité</b> il y a 14 jours ou moins, l'application le reconnaît : pas de paiement, il passe directement au box. Au-delà de 14 jours, la consultation est payante.</li>
+  <li><b>Pas de NIP, pas de box.</b> Tant que le NIP du reçu n'est pas saisi, le patient reste « en attente de paiement » et n'apparaît chez aucun box.</li>
+  <li><b>Pas de constantes, pas de spécialiste.</b> Le patient n'apparaît chez le spécialiste qu'une fois ses constantes enregistrées par le box.</li>
+  <li><b>Traçabilité.</b> Chaque étape enregistre le nom de l'agent et l'heure. On les voit sur la fiche du patient.</li>
+</ul>
+<p>La bande verte en haut de l'écran indique en permanence combien de patients attendent à chaque étape.</p>
+
+<h2 id="profils">Mode d'emploi par profil</h2>
+<h3>Accueil</h3>
+<ol>
+  <li><b>Ancien patient :</b> tapez son nom, son numéro de dossier ou son téléphone dans la recherche, puis cliquez sur le bon patient.<br><b>Nouveau patient :</b> ouvrez « Nouveau patient », remplissez la fiche et cliquez sur <b>Créer le dossier</b>. Le numéro de dossier est créé automatiquement (exemple : 26CHUY-A200010).</li>
+  <li>Choisissez la <b>spécialité</b>. L'application indique s'il s'agit d'un contrôle gratuit ou d'une consultation payante, et vers quel box le patient sera orienté.</li>
+  <li>Cliquez sur <b>Enregistrer la venue</b>. Si le patient a déjà son reçu, saisissez le NIP avant d'enregistrer.</li>
+  <li>Au retour du patient avec son reçu : cliquez sur son nom dans la liste de gauche (étiquette « Attente paiement »), saisissez le <b>NIP</b>, puis validez. Il part au box.</li>
+  <li>Même chose pour les patients « Actes à régler » : saisissez le NIP du reçu des actes pour clôturer.</li>
+</ol>
+<h3>Box de constantes</h3>
+<ol>
+  <li>La liste de gauche ne montre que les patients orientés vers votre box.</li>
+  <li>Cliquez sur un patient, saisissez les constantes (la tension et la température sont obligatoires ; l'IMC se calcule seul).</li>
+  <li>Cliquez sur <b>Enregistrer et envoyer au spécialiste</b>.</li>
+</ol>
+<h3>Spécialiste</h3>
+<ol>
+  <li>La liste ne montre que les patients de vos spécialités, avec une étiquette <b>Nouveau</b>, <b>Ancien patient</b> ou <b>Contrôle</b>.</li>
+  <li>Cliquez sur un patient : ses constantes et ses dernières visites s'affichent.</li>
+  <li>Saisissez le motif, le diagnostic (obligatoire), cochez les actes réalisés et choisissez la décision.</li>
+  <li>Cliquez sur <b>Terminer la consultation</b>. S'il y a des actes, le patient repasse par l'accueil pour le NIP des actes.</li>
+</ol>
+<h3>Surveillante d'unité de soins (SUS)</h3>
+<ul>
+  <li><b>Vue d'ensemble :</b> tous les patients du jour, l'étape où ils se trouvent et depuis combien de temps. Au-delà d'une heure d'attente, le temps s'affiche en rouge.</li>
+  <li>Cliquez sur une étape de la bande verte, ou utilisez la liste « Toutes les étapes », pour ne voir que les patients d'une étape.</li>
+  <li><b>Tableau de bord :</b> statistiques de la journée, des 7 ou 30 derniers jours ou des 12 derniers mois.</li>
+</ul>
+<h3>Sous-direction de l'information médicale</h3>
+<ul>
+  <li><b>Tableau de bord</b> : consultations, contrôles gratuits, actes, délais d'attente par étape, activité par agent, répartition par âge, sexe et prise en charge. Le bouton <b>Exporter (Excel)</b> télécharge toutes les données de la période.</li>
+  <li><b>Paramètres</b> : liste des spécialités et salles, affectation des spécialités aux box, liste des actes, délai du contrôle gratuit (14 jours par défaut). Cliquez sur <b>Enregistrer les paramètres</b> après chaque modification.</li>
+</ul>
+<h3>Administrateur</h3>
+<ul>
+  <li>Accès à tous les écrans. Dans les écrans Box et Spécialiste, une liste permet de choisir le box ou la spécialité à afficher.</li>
+  <li><b>Utilisateurs</b> : créer un compte, changer son rôle, son box ou ses spécialités, réinitialiser son mot de passe, désactiver un compte. Tout nouveau mot de passe devra être changé à la connexion suivante.</li>
+</ul>
+
+<h2 id="scenarios">Scénarios de test proposés</h2>
+<p>Faites au moins les deux premiers. Pour chacun, notez ce qui vous a paru facile, difficile ou manquant.</p>
+<div class="sc"><h3>1. Un nouveau patient, du début à la fin</h3>
+<p>Onglet 1 : <code>accueil1</code>. Onglet 2 : <code>box1</code>. Onglet 3 : <code>dr.chirgen</code>.</p>
+<ol><li>À l'accueil, créez un nouveau patient et enregistrez-le en chirurgie générale, sans NIP.</li><li>Vérifiez qu'il n'apparaît pas encore chez le box 1.</li><li>Saisissez le NIP à l'accueil : il doit apparaître chez le box 1.</li><li>Au box 1, saisissez les constantes : il doit apparaître chez le Dr Koffi.</li><li>Terminez la consultation.</li></ol></div>
+<div class="sc"><h3>2. Un contrôle gratuit</h3>
+<ol><li>Connecté en <code>accueil1</code>, recherchez « ASSI » et choisissez l'urologie.</li><li>L'application doit annoncer un contrôle gratuit (visite d'hier). Enregistrez : le patient va directement au box 1, sans NIP.</li></ol></div>
+<div class="sc"><h3>3. Les actes</h3>
+<ol><li>Connecté en <code>accueil1</code>, saisissez le NIP de DOSSO Karim (ophtalmologie, en attente de paiement). L'ophtalmologie n'ayant pas de box, il passe directement chez le spécialiste.</li><li>Connecté en <code>dr.ophtalmo</code>, terminez sa consultation en cochant un acte (fond d'œil, par exemple).</li><li>À l'accueil, le patient apparaît en « Actes à régler ». Saisissez le NIP des actes.</li></ol></div>
+<div class="sc"><h3>4. La surveillance</h3>
+<ol><li>Connecté en <code>sus</code>, repérez les patients qui attendent depuis plus d'une heure, et à quelle étape.</li><li>Ouvrez le tableau de bord et comparez la journée et les 7 derniers jours.</li></ol></div>
+<div class="sc"><h3>5. Les réglages</h3>
+<ol><li>Connecté en <code>sim</code>, affectez la dermatologie au box 4 au lieu du box 2, puis enregistrez.</li><li>À l'accueil, enregistrez un patient en dermatologie : il doit être orienté vers le box 4.</li></ol></div>
+<div class="sc"><h3>6. Les comptes</h3>
+<ol><li>Connecté en <code>admin</code>, créez un compte pour un nouveau spécialiste.</li><li>Déconnectez-vous et connectez-vous avec ce compte : l'application doit demander un nouveau mot de passe.</li></ol></div>
+
+<h2 id="avis">Donner votre avis</h2>
+<ol>
+  <li>Cliquez sur le bouton vert <b>Donner mon avis</b>, en bas à droite, depuis l'écran qui pose problème. L'écran et votre profil sont notés automatiquement.</li>
+  <li>Choisissez le type (problème, amélioration, question, avis général), indiquez votre nom et votre fonction.</li>
+  <li>Décrivez <b>ce que vous avez fait</b>, <b>ce qui s'est passé</b> et <b>ce que vous attendiez</b>. Une suggestion concrète nous aide beaucoup : « il faudrait pouvoir… ».</li>
+  <li>Envoyez par e-mail ou WhatsApp. Si ces boutons n'apparaissent pas, cliquez sur <b>Copier le message</b> et collez-le dans un message au responsable du projet.</li>
+</ol>
+<div class="note">Exemples utiles : « Au box, je voudrais voir l'heure d'arrivée du patient », « Le spécialiste devrait pouvoir renvoyer un patient au box », « Le mot Contrôle n'est pas clair pour les agents ».</div>
+
+<h2 id="faq">Questions fréquentes</h2>
+<h3>Mes collègues ne voient pas les patients que j'ai saisis. Est-ce normal ?</h3>
+<p>Seulement si la bande orange indique « enregistrées uniquement dans votre navigateur ». En base partagée, tout le monde voit les mêmes données en quelques secondes ; si ce n'est pas le cas, vérifiez votre connexion Internet et rechargez la page.</p>
+<h3>Les heures des patients de démonstration sont bizarres.</h3>
+<p>Les patients de démonstration sont créés à la date du jour de leur chargement. Les jours suivants, changez la date en haut de l'écran pour les retrouver. L'administrateur peut aussi tout recharger à la date du jour (écran Utilisateurs, « Réinitialiser toute la base de test »).</p>
+<h3>Puis-je l'utiliser sur un téléphone ou une tablette ?</h3>
+<p>Oui, l'affichage s'adapte. Le confort est meilleur sur ordinateur ou tablette.</p>
+<h3>Le mot de passe est-il vraiment protégé ?</h3>
+<p>Dans cette version de test, il sert à savoir qui fait quoi, pas à protéger des données (il n'y a pas de vraies données). La version définitive sera installée sur un serveur de l'hôpital avec une vraie sécurité.</p>
+
+<h2 id="installation">Annexe : mettre l'application en ligne (pour le responsable du projet)</h2>
+<p>Le dossier contient cinq fichiers : <code>index.html</code> (l'application), <code>guide.html</code> (ce guide), <code>config.js</code> (vos réglages), <code>demo-data.js</code> (les données fictives) et <code>README.md</code>. Ils doivent rester <b>ensemble, dans le même dossier</b>. Commencez par décompresser le fichier zip (clic droit, « Extraire tout »).</p>
+
+<h3>Étape préalable : vos coordonnées pour les retours</h3>
+<p>Ouvrez <code>config.js</code> avec le Bloc-notes (clic droit, « Ouvrir avec », Bloc-notes). Écrivez votre adresse e-mail entre les guillemets de <code>email</code>, et votre numéro WhatsApp entre ceux de <code>whatsapp</code> (avec l'indicatif, sans + ni espace, par exemple <code>2250700000000</code>). Enregistrez. Les boutons « Envoyer par e-mail » et « Envoyer par WhatsApp » apparaîtront alors dans la fenêtre « Donner mon avis ».</p>
+
+<h3>Option A : GitHub Pages (gratuit)</h3>
+<ol>
+  <li>Créez un compte gratuit sur <b>github.com</b> (bouton « Sign up »).</li>
+  <li>Une fois connecté, cliquez sur le <b>+</b> en haut à droite, puis <b>New repository</b>.</li>
+  <li>Nom du dépôt : <code>consultations-externes</code>. Laissez-le <b>Public</b> (obligatoire pour GitHub Pages gratuit ; le dépôt ne contient que des données fictives). Cliquez sur <b>Create repository</b>.</li>
+  <li>Sur la page qui s'affiche, cliquez sur le lien <b>uploading an existing file</b> (ou « Add file », puis « Upload files »).</li>
+  <li>Glissez les cinq fichiers dans la fenêtre (les fichiers eux-mêmes, pas le dossier ni le zip). Cliquez sur <b>Commit changes</b>.</li>
+  <li>Cliquez sur <b>Settings</b> (en haut du dépôt), puis sur <b>Pages</b> dans le menu de gauche.</li>
+  <li>Dans « Build and deployment », Source : <b>Deploy from a branch</b>. Branch : <b>main</b>, dossier <b>/ (root)</b>. Cliquez sur <b>Save</b>.</li>
+  <li>Attendez une à deux minutes et rafraîchissez la page. L'adresse du site s'affiche en haut : <code>https://votre-nom.github.io/consultations-externes/</code>. C'est ce lien que vous envoyez aux testeurs.</li>
+</ol>
+<p><b>Modifier un réglage plus tard :</b> dans le dépôt, cliquez sur <code>config.js</code>, puis sur l'icône crayon (« Edit this file »), modifiez, puis <b>Commit changes</b>. Le site se met à jour en une à deux minutes.<br><b>Installer une nouvelle version :</b> « Add file », puis « Upload files », glissez les nouveaux fichiers (ils remplacent les anciens), puis <b>Commit changes</b>.</p>
+
+<h3>Option B : Netlify (gratuit, sans dépôt)</h3>
+<ol>
+  <li>Créez un compte gratuit sur <b>netlify.com</b>.</li>
+  <li>Allez sur <b>app.netlify.com/drop</b> et glissez le <b>dossier décompressé</b> entier dans la zone indiquée.</li>
+  <li>Netlify vous donne une adresse du type <code>https://nom-au-hasard.netlify.app</code>. Vous pouvez changer ce nom dans les réglages du site (« Site configuration », puis « Change site name »).</li>
+  <li>Pour une nouvelle version, ouvrez le site dans Netlify, onglet « Deploys », et glissez le nouveau dossier.</li>
+</ol>
+
+<h3>Option C : sans Internet</h3>
+<p>Copiez le dossier sur une clé USB ou un ordinateur, puis double-cliquez sur <code>index.html</code>. L'application s'ouvre dans le navigateur et fonctionne de la même façon.</p>
+
+
+<h2 id="firebase">Annexe : brancher la base partagée Firebase (pour le responsable du projet)</h2>
+<p>Firebase est un service de Google. Sa formule gratuite (« Spark ») suffit largement pour un test : elle ne demande <b>aucune carte bancaire</b>. Il vous faut seulement un compte Google (une adresse Gmail). Comptez 20 minutes.</p>
+<div class="note warn">Même avec la base partagée, cette version reste un test : n'y mettez <b>aucun vrai patient</b>. La base est accessible à toute personne qui a le lien du site.</div>
+
+<h3>Étape 1 : créer le projet Firebase</h3>
+<ol>
+  <li>Allez sur <b>console.firebase.google.com</b> et connectez-vous avec votre compte Google.</li>
+  <li>Cliquez sur <b>Créer un projet</b> (ou « Commencer avec un projet Firebase »).</li>
+  <li>Nom du projet : <code>consultations-externes-test</code>. Acceptez les conditions et cliquez sur <b>Continuer</b>.</li>
+  <li>Si on vous propose Google Analytics ou l'assistant Gemini, <b>désactivez-les</b> : ils ne servent pas ici. Cliquez sur <b>Créer le projet</b>, attendez, puis <b>Continuer</b>.</li>
+</ol>
+
+<h3>Étape 2 : créer la base de données</h3>
+<ol>
+  <li>Dans le menu de gauche, ouvrez la rubrique <b>Créer</b> (ou « Build », ou « Bases de données et stockage ») et cliquez sur <b>Firestore Database</b>.</li>
+  <li>Cliquez sur <b>Créer une base de données</b>. Si on vous demande une édition, choisissez <b>Standard</b>.</li>
+  <li>Emplacement : choisissez <b>europe-west1 (Belgique)</b>, la plus proche d'Abidjan. Ce choix est définitif.</li>
+  <li>Mode : choisissez <b>Démarrer en mode production</b>, puis <b>Créer</b>.</li>
+</ol>
+
+<h3>Étape 3 : autoriser l'application</h3>
+<ol>
+  <li>Dans Firestore Database, cliquez sur l'onglet <b>Règles</b>.</li>
+  <li>Effacez tout le texte présent et collez exactement celui-ci :
+<pre style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:14px">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{collection}/{document} {
+      allow read, write: if collection in ['config', 'users', 'patients', 'visites', 'compteurs']
+                         && request.time &lt; timestamp.date(2027, 6, 30);
+    }
+  }
+}</pre></li>
+  <li>Cliquez sur <b>Publier</b>.</li>
+</ol>
+<p>Ces règles n'ouvrent que les cinq dossiers utilisés par l'application, et seulement jusqu'au <b>30 juin 2027</b>. Après cette date, la base se ferme d'elle-même. Pour prolonger le test, changez la date dans les règles et publiez de nouveau.</p>
+
+<h3>Étape 4 : récupérer les codes de connexion</h3>
+<ol>
+  <li>En haut du menu de gauche, cliquez sur la roue dentée à côté de « Vue d'ensemble du projet », puis sur <b>Paramètres du projet</b>.</li>
+  <li>Descendez jusqu'à « Vos applications » et cliquez sur l'icône <b>&lt;/&gt;</b> (Web).</li>
+  <li>Surnom de l'application : <code>consultations</code>. Ne cochez pas « Firebase Hosting ». Cliquez sur <b>Enregistrer l'application</b>.</li>
+  <li>Firebase affiche un bloc de code contenant <code>const firebaseConfig = { … }</code>, avec six lignes : <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code>, <code>storageBucket</code>, <code>messagingSenderId</code>, <code>appId</code>. Gardez cette page ouverte.</li>
+</ol>
+
+<h3>Étape 5 : remplir config.js</h3>
+<ol>
+  <li>Ouvrez <code>config.js</code> avec le Bloc-notes (sur GitHub : cliquez sur le fichier, puis sur le crayon « Edit this file »).</li>
+  <li>Dans la partie <code>firebase</code>, recopiez chaque valeur entre les guillemets correspondants. Exemple :
+<pre style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:14px">firebase: {
+  apiKey: "AIzaSyB...votre code...",
+  authDomain: "consultations-externes-test.firebaseapp.com",
+  projectId: "consultations-externes-test",
+  storageBucket: "consultations-externes-test.firebasestorage.app",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abc123..."
+}</pre>
+  Gardez les guillemets et les virgules en fin de ligne. Si Firebase affiche une septième ligne (<code>measurementId</code>), ignorez-la.</li>
+  <li>Enregistrez (sur GitHub : <b>Commit changes</b>). Mettez le site en ligne ou à jour comme expliqué dans l'annexe précédente.</li>
+</ol>
+
+<h3>Étape 6 : charger les données et lancer le test</h3>
+<ol>
+  <li>Ouvrez le site. La bande orange doit indiquer « base partagée ». Un écran « Base partagée vide » s'affiche.</li>
+  <li>Cliquez sur <b>Charger les données de démonstration</b>. Vous ne le faites qu'une seule fois : les comptes et les patients fictifs sont alors visibles par tous.</li>
+  <li>Connectez-vous avec <code>admin</code> et choisissez votre mot de passe personnel. Ne le communiquez à personne.</li>
+  <li>Attribuez un compte à chaque testeur (par exemple : Mme X sur <code>accueil1</code>, M. Y sur <code>box1</code>…). Créez-en d'autres au besoin dans l'écran <b>Utilisateurs</b>.</li>
+  <li>Envoyez à chaque testeur le lien du site, son nom d'utilisateur, le mot de passe initial <code>Chuy2026!</code> et le lien du guide.</li>
+</ol>
+
+<h3>Suivre et entretenir la base</h3>
+<ul>
+  <li><b>Voir les données</b> : console Firebase, Firestore Database, onglet <b>Données</b>.</li>
+  <li><b>Tout remettre à zéro</b> : connecté en <code>admin</code>, écran Utilisateurs, <b>Réinitialiser toute la base de test</b>. Cela efface les saisies de tous les testeurs.</li>
+  <li><b>Limites gratuites</b> : environ 50 000 lectures et 20 000 écritures par jour, bien au-delà d'un test avec quelques dizaines d'utilisateurs. Vous pouvez suivre la consommation dans l'onglet <b>Utilisation</b>.</li>
+  <li><b>Message « Accès refusé par la base »</b> : les règles ne sont pas publiées ou leur date est dépassée (étape 3).</li>
+  <li><b>Message « Base inaccessible »</b> : connexion Internet coupée, ou erreur de recopie dans <code>config.js</code> (guillemet ou virgule manquants).</li>
+  <li><b>Revenir au mode navigateur</b> : videz les six valeurs de la partie <code>firebase</code> dans <code>config.js</code>.</li>
+</ul>
+
+<div class="note warn">Rappel : cette version de test ne doit contenir aucune donnée réelle. Pour un usage réel, l'application devra être installée sur un serveur de l'hôpital, avec une base de données partagée et une authentification gérée par le serveur.</div>
+</main>
+</body>
+</html>
