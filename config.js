@@ -23,11 +23,11 @@ window.CONFIG = {
   // Recopiez ici les 6 valeurs données par la console Firebase.
   // Tant que ces lignes restent vides, chaque navigateur garde ses propres données.
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyD3sXYxUdaDLxMavkyaaqHWG-ImrEhLk0I",
+    authDomain: "appli-consultations-externes.firebaseapp.com",
+    projectId: "appli-consultations-externes",
+    storageBucket: "appli-consultations-externes.firebasestorage.app",
+    messagingSenderId: "75281475284",
+    appId: "1:75281475284:web:db16b8c5046c239e8bbd41"
   }
 };
